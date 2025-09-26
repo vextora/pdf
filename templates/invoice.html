@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8">
+		<title>Invoice {{ .InvoiceNumber }}</title>
+		<style>
+			body { font-family: Arial, sans-serif; margin: 40px; }
+			table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+			th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+			th { background-color: #f2f2f2; }
+			.total { text-align: right; font-weight: bold; }
+		</style>
+	</head>
+	<body>
+		<h1>Invoice #{{ .InvoiceNumber }}</h1>
+		<p><strong>Tanggal:</strong> {{.Date}}</p>
+		<p><strong>Nama Pelanggan:</strong> {{ .CustomerName }}</p>
+
+		<table>
+			<tr>
+				<th>Produk</th>
+				<th>Qty</th>
+				<th>Harga</th>
+				<th>Subtotal</th>
+			</tr>
+			{{ range .Items }}
+			<tr>
+				<td>{{ .Name }}</td>
+				<td>{{ .Qty }}</td>
+				<td>{{ .Price }}</td>
+				<td>{{ .Subtotal }}</td>
+			</tr>
+			{{ end }}
+			<tr>
+				<td colspan="3" class="total">Total</td>
+				<td>{{ .Total }}</td>
+			</tr>
+		</table>
+	</body>
+</html>
